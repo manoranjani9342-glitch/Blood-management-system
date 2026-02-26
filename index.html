@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloodNet · life connecting drops</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      /* 🔴 ENHANCED ATTRACTIVE RED THEME – deeper crimson + glossy accents */
+      background: linear-gradient(145deg, #b31e1e 0%, #8a0303 100%);
+      background-image: 
+        repeating-linear-gradient(45deg, rgba(255, 240, 240, 0.2) 0px, rgba(255, 240, 240, 0.15) 15px, transparent 15px, transparent 30px),
+        radial-gradient(circle at 10% 30%, #ffb3b3 6px, transparent 6px),
+        radial-gradient(circle at 95% 70%, #ffd0d0 12px, transparent 12px),
+        radial-gradient(circle at 40% 80%, rgba(255, 180, 180, 0.3) 100px, transparent 100px);
+      background-size: 60px 60px, 140px 140px, 200px 200px, 300px 300px;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* floating blood drop overlay (subtle) */
+    body::after {
+      content: "🩸";
+      position: fixed;
+      bottom: 10px;
+      right: 20px;
+      font-size: 5rem;
+      opacity: 0.12;
+      rotate: 15deg;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 10px #ffa4a4);
+    }
+
+    /* navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 30px;
+      box-shadow: 0 10px 25px rgba(120, 0, 0, 0.4);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      flex-wrap: wrap;
+      border-bottom: 2px solid #ff9e9e;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      font-size: 2.5rem;
+      color: #a00000;
+      filter: drop-shadow(2px 4px 6px rgba(200, 0, 0, 0.6));
+      transition: transform 0.2s;
+    }
+
+    .logo-icon:hover {
+      transform: scale(1.1);
+    }
+
+    nav h2 {
+      margin: 0;
+      color: #990000;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      font-size: 1.9rem;
+      text-shadow: 2px 2px 0 #ffe1e1;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #2a1f1f;
+      font-weight: 700;
+      font-size: 1.15rem;
+      transition: 0.2s;
+      border-bottom: 3px solid transparent;
+      padding-bottom: 5px;
+    }
+
+    nav ul li a:hover {
+      border-bottom-color: #cc0f0f;
+      color: #b30000;
+      transform: translateY(-2px);
+    }
+
+    /* global sections */
+    section {
+      background: rgba(255, 250, 250, 0.88);
+      backdrop-filter: blur(5px);
+      margin: 25px 20px;
+      padding: 35px 30px;
+      border-radius: 38px 38px 38px 38px;
+      box-shadow: 0 25px 40px -10px #570000;
+      border: 1px solid rgba(255, 200, 200, 0.7);
+      transition: all 0.2s;
+    }
+
+    section:hover {
+      box-shadow: 0 25px 45px -5px #8b0000;
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: #730000;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      text-shadow: 4px 4px 0 #ffc2c2;
+      letter-spacing: 2px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #a03d3d;
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    input, select, button {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 40px;
+      border: 1px solid #ffbaba;
+      font-size: 1rem;
+      background: white;
+      transition: 0.2s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #b30000;
+      box-shadow: 0 0 0 4px rgba(200, 0, 0, 0.25);
+    }
+
+    button {
+      background: linear-gradient(145deg, #ce2525, #950000);
+      color: white;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 7px 18px rgba(160, 0, 0, 0.5);
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    button:hover {
+      background: linear-gradient(145deg, #aa1818, #6f0000);
+      transform: scale(1.02) translateY(-2px);
+      box-shadow: 0 12px 22px rgba(170, 0, 0, 0.7);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff5f5;
+      border-radius: 32px;
+      padding: 20px;
+      box-shadow: 0 8px 22px #dba5a5;
+      border: 1px solid #ffe1e1;
+    }
+
+    .distance-slider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #distanceValue {
+      font-weight: 700;
+      color: #b30000;
+      background: #ffd9d9;
+      padding: 5px 12px;
+      border-radius: 40px;
+    }
+
+    .donor-item {
+      background: #ffecec;
+      border-radius: 20px;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 8px solid #b30000;
+      box-shadow: 0 2px 6px rgba(150,0,0,0.1);
+    }
+
+    .notification-box {
+      background: #ffd9d9;
+      border-radius: 25px;
+      padding: 15px;
+      font-size: 0.95rem;
+      max-height: 220px;
+      overflow-y: auto;
+      border: 2px dashed #b30000;
+    }
+
+    /* Hospital contact card (emergency glow) */
+    .hospital-card {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      background: #fff0f0;
+      border-radius: 38px;
+      padding: 30px;
+      box-shadow: 0 10px 30px #b74747, 0 0 0 2px #ffd6d6 inset;
+      flex-wrap: wrap;
+      border: 2px solid #ffa0a0;
+    }
+
+    .hospital-icon {
+      font-size: 4.5rem;
+      color: #b30000;
+      background: #ffdbdb;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 4px #ffbebe;
+    }
+
+    .hospital-details h3 {
+      color: #730000;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+
+    .hospital-details p {
+      margin: 10px 0;
+      font-size: 1.15rem;
+    }
+
+    .hospital-details i {
+      color: #b30000;
+      width: 35px;
+    }
+
+    /* Home description */
+    .home-description {
+      text-align: center;
+      max-width: 1000px;
+      margin: 20px auto 0;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #680000;
+      background: rgba(255, 215, 215, 0.4);
+      padding: 25px;
+      border-radius: 58px;
+    }
+
+    .home-description strong {
+      color: #a00000;
+      font-size: 1.5rem;
+      text-shadow: 1px 1px 0 white;
+    }
+
+    /* responsive */
+    @media (max-width:600px) {
+      nav ul {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        margin-top: 12px;
+      }
+      section { padding: 25px 15px; }
+      .hospital-card { flex-direction: column; text-align: center; }
+      h1 { font-size: 2.2rem; }
+    }
+
+    /* emergency small badge */
+    .emergency-badge {
+      background: #d00000;
+      color: white;
+      padding: 3px 12px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-left: 6px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+
+<!-- navigation with BloodNet logo and Contact pointing to contact section -->
+<nav>
+  <div class="logo-area">
+    <i class="fas fa-droplet logo-icon"></i>
+    <h2>🩸 BloodNet</h2>
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#register">Registration</a></li>
+    <li><a href="#find">Find donor</a></li>
+    <li><a href="#receiver">Request</a></li>
+    <li><a href="#contact">Contact & Emergency <span class="emergency-badge">24/7</span></a></li> <!-- points to contact -->
+  </ul>
+</nav>
+
+<!-- HOME with attractive description (BloodNet version) -->
+<section id="home">
+  <h1>⚡ BloodNet ⚡</h1>
+  <div class="home-description">
+    <p><strong>BloodNet – a new generation blood connection grid.</strong> This smart platform links donors, recipients, and hospitals with blazing speed. Using geo‑smart taluk/district mapping and real‑time eligibility, BloodNet ensures that every drop reaches the right vein.</p>
+    <p>In critical moments, the network activates: emergency broadcasts, nearest donor radar, and instant contact with verified blood banks. Our advanced matching engine considers distance, blood group, and medical history.</p>
+    <p>With a passionate red interface and life‑saving mission, BloodNet stands for urgency, trust, and community. Every donor is a hero, every request a priority.</p>
+    <p><strong>🩸 Donate blood, be a BloodNet hero.</strong></p>
+  </div>
+</section>
+
+<!-- REGISTRATION (eligibility + location) -->
+<section id="register">
+  <h2>✍️ Join BloodNet – donor registration</h2>
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+    <div>
+      <div class="form-group"><label>Full name</label><input type="text" id="donorName" placeholder="e.g. K. Rajesh" required></div>
+      <div class="form-group"><label>Contact number</label><input type="tel" id="contact" placeholder="98765 43210" required></div>
+      <div class="form-group"><label>Age (18‑60)</label><input type="number" id="age" value="28" min="18" max="60"></div>
+      <div class="form-group"><label>Weight (kg, min 50)</label><input type="number" id="weight" value="68" min="50"></div>
+      <div class="form-group"><label>Recent illness?</label><select id="illness"><option value="no">No</option><option value="yes">Yes</option></select></div>
+      <div class="form-group"><label>Last donation date</label><input type="date" id="lastDonation" value="2025-01-15"></div>
+    </div>
+    <div>
+      <div class="form-group"><label>Blood group</label><select id="regBlood"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option><option>A-</option><option>B-</option><option>O-</option><option>AB-</option></select></div>
+      <div class="form-group"><label>District (Tamil Nadu)</label>
+        <select id="district" onchange="populateTaluk('district', 'taluk', 'area')">
+          <option value="">-- Select District --</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Taluk</label>
+        <select id="taluk" onchange="populateArea('taluk', 'area')">
+          <option value="">-- Select Taluk first --</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Area</label>
+        <select id="area" onchange="updateLatLng()">
+          <option value="">-- Select Area --</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Coordinates (auto)</label><input type="text" id="coordDisplay" readonly placeholder="lat, lng"></div>
+    </div>
+  </div>
+  <button onclick="registerDonor()">✅ Register & check eligibility</button>
+  <p id="eligibilityMsg" style="margin-top:20px; font-weight:700; text-align:center;"></p>
+</section>
+
+<!-- FIND DONOR (smart match) -->
+<section id="find">
+  <h2>📍 BloodNet finder · nearest match</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Receiver location</h3>
+      <div class="form-group"><label>District (Tamil Nadu)</label>
+        <select id="recDistrict" onchange="populateTaluk('recDistrict', 'recTaluk', 'recArea')">
+          <option value="">-- Select District --</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Taluk</label>
+        <select id="recTaluk" onchange="populateArea('recTaluk', 'recArea')">
+          <option value="">-- Select Taluk first --</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Area</label>
+        <select id="recArea">
+          <option value="">-- Select Area --</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Blood group needed</label><select id="needBlood"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option><option>A-</option><option>B-</option><option>O-</option><option>AB-</option></select></div>
+      <div class="form-group distance-slider">
+        <label>Max distance (km): <span id="distanceValue">15</span></label>
+        <input type="range" id="distanceRange" min="1" max="50" value="15" oninput="distanceValue.innerText=this.value">
+      </div>
+      <button onclick="smartDonorSearch()">🔍 Find nearest donors</button>
+    </div>
+    <div class="card">
+      <h3>Matching donors (nearest first)</h3>
+      <div id="donorList" style="max-height:350px; overflow-y:auto;">
+        <p style="color:#a00;">Select location and search</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECEIVER REQUEST MODULE (with notification simulation) -->
+<section id="receiver">
+  <h2>🏥 Receiver emergency request</h2>
+  <div style="display:flex; flex-wrap:wrap; gap:20px;">
+    <div style="flex:2; min-width:260px;">
+      <div class="form-group"><label>Patient name</label><input id="patientName" placeholder="e.g. Meena K."></div>
+      <div class="form-group"><label>Blood group</label><select id="reqBlood"><option>A+</option><option>B+</option><option>O+</option></select></div>
+      <div class="form-group"><label>Urgency</label><select id="urgency"><option>Normal</option><option>Urgent</option><option>Emergency</option></select></div>
+      <div class="form-group"><label>District</label><input id="reqDistrict" value="Chennai"></div>
+      <button onclick="placeRequest()">📨 Submit request & notify</button>
+    </div>
+    <div style="flex:1; background:#ffdbdb; border-radius:28px; padding:20px;">
+      <p><i class="fas fa-bell"></i> <strong>BloodNet alerts sent to:</strong></p>
+      <div id="notifyDetails" class="notification-box">
+        <p style="color:#a00;">No request placed yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT & EMERGENCY SECTION (highlighted) -->
+<section id="contact">
+  <h2>📞 Emergency contact · 24/7 blood network</h2>
+  <div class="hospital-card">
+    <div class="hospital-icon">
+      <i class="fas fa-hospital"></i>
+    </div>
+    <div class="hospital-details">
+      <h3>Apollo Hospitals, Chennai <span class="emergency-badge">emergency</span></h3>
+      <p><i class="fas fa-map-marker-alt"></i> 21, Greams Lane, Off Greams Road, Chennai - 600006</p>
+      <p><i class="fas fa-phone-alt"></i> <strong>24/7 Emergency:</strong> +91 44 2829 3333</p>
+      <p><i class="fas fa-tint"></i> <strong>Blood Bank (direct):</strong> +91 44 2829 6565</p>
+      <p><i class="fas fa-globe"></i> <a href="https://www.apollohospitals.com" target="_blank" style="color:#b30000;">www.apollohospitals.com</a></p>
+    </div>
+  </div>
+  <!-- additional emergency contact hint -->
+  <div style="margin-top:20px; text-align:center; background:#ffe1e1; border-radius:60px; padding:15px;">
+    <i class="fas fa-heartbeat" style="color:#b30000; font-size:1.8rem;"></i>  
+    <span style="font-weight:700;">In critical need? Call the BloodNet emergency coordinator: +91 44 2700 1111 (toll free)</span>
+  </div>
+</section>
+
+<script>
+  // ---------- TAMIL NADU DISTRICTS AND TALUKS (official TNPSC 2024)  ----------
+  const tnDistricts = [
+    "Chennai", "Coimbatore", "Cuddalore", "Dharmapuri", "Dindigul", "Erode", "Kancheepuram", 
+    "Kanniyakumari", "Karur", "Madurai", "Nagapattinam", "Namakkal", "The Nilgiris", 
+    "Perambalur", "Pudukottai", "Ramanathapuram", "Salem", "Sivagangai", "Thanjavur", 
+    "Theni", "Thiruvallur", "Thiruvannamalai", "Thiruvarur", "Thoothukudi", "Tiruchirappalli", 
+    "Tirunelveli", "Vellore", "Villupuram", "Virudhunagar", "Ariyalur", "Krishnagiri", 
+    "Tiruppur", "Chengalpattu", "Kallakurichi", "Ranipet", "Tenkasi", "Tirupathur", 
+    "Mayiladuthurai"
+  ];
+
+  const talukByDistrict = {
+    "Chennai": ["Alandur", "Ambattur", "Aminjikarai", "Ayanavaram", "Egmore", "Guindy", "Madhavaram", "Madhuravoyal", "Mambalam", "Mylapore", "Perambur", "Purasavakkam", "Sholinganallur", "Thiruvottriyur", "Tondiarpet", "Velacherry"],
+    "Coimbatore": ["Aanaimalai", "Annur", "Coimbatore North", "Coimbatore South", "Kinathukadavu", "Madukarai", "Mettupalayam", "Perur", "Pollachi", "Sulur", "Valparai"],
+    "Cuddalore": ["Cuddalore", "Bhuvanagiri", "Chidambaram", "Kattumannarkoil", "Kurinjipadi", "Panruti", "Srimushnam", "Thittakudi", "Veppur", "Virudhachalam"],
+    "Dharmapuri": ["Dharmapuri", "Harur", "Karimangalam", "Nallampalli", "Palacode", "Pappireddipatti", "Pennagaram"],
+    "Dindigul": ["Atthur", "Dindigul East", "Dindigul West", "Guziliyamparai", "Kodaikanal", "Natham", "Nilakottai", "Oddanchatram", "Palani", "Vedasandur"],
+    "Erode": ["Erode", "Anthiyur", "Bhavani", "Gobichettipalayam", "Kodumudi", "Modakurichi", "Nambiyur", "Perundurai", "Sathiyamangalam", "Thalavadi"],
+    "Kancheepuram": ["Kancheepuram", "Kundrathur", "Sriperumbudur", "Uthiramerur", "Walajabad"],
+    "Kanniyakumari": ["Agasteeswaram", "Kalkulam", "Killiyur", "Thiruvatar", "Thovalai", "Vilavankodu"],
+    "Karur": ["Karur", "Aravakurichi", "Kadavur", "Krishnarayapuram", "Kulithalai", "Manmangalam", "Pugalur"],
+    "Madurai": ["Kallikudi", "Madurai East", "Madurai North", "Madurai South", "Madurai West", "Melur", "Peraiyur", "Thirumangalam", "Thiruparankundram", "Usilampatti", "Vadipatti"],
+    "Nagapattinam": ["Nagapattinam", "Kilvelur", "Thirukkuvalai", "Vedaranyam"],
+    "Namakkal": ["Namakkal", "Kholli Hills", "Kumarapalayam", "Mohanoor", "Paramathi Velur", "Rasipuram", "Senthamangalam", "Tiruchengode"],
+    "The Nilgiris": ["Udagamandalam", "Coonoor", "Gudalur", "Kothagiri", "Kundah", "Pandalur"],
+    "Perambalur": ["Perambalur", "Alathur", "Kunnam", "Veppanthattai"],
+    "Pudukottai": ["Pudukottai", "Alangudi", "Aranthangi", "Avudiyarkoil", "Gandarvakottai", "Iluppur", "Karambakudi", "Kulathur", "Manamelkudi", "Ponnamaravathi", "Thirumayam", "Viralimalai"],
+    "Ramanathapuram": ["Ramanathapuram", "Kadaladi", "Kamuthi", "Kezhakarai", "Mudukulathur", "Paramakudi", "Rajasingamangalam", "Rameswaram", "Tiruvadanai"],
+    "Salem": ["Salem", "Attur", "Edapadi", "Gangavalli", "Kadaiyampatti", "Mettur", "Omalur", "Pethanayakanpalayam", "Salem South", "Salem West", "Sankari", "Vazhapadi", "Yercaud"],
+    "Sivagangai": ["Sivagangai", "Devakottai", "Ilayankudi", "Kalaiyarkovil", "Karaikudi", "Manamadurai", "Singampunari", "Thirupuvanam", "Tirupathur"],
+    "Thanjavur": ["Thanjavur", "Boothalur", "Kumbakonam", "Orathanadu", "Papanasam", "Pattukottai", "Peravurani", "Thiruvaiyaru", "Thiruvidaimaruthur"],
+    "Theni": ["Theni", "Aandipatti", "Bodinayakanur", "Periyakulam", "Uthamapalayam"],
+    "Thiruvallur": ["Thiruvallur", "Avadi", "Gummidipoondi", "Pallipattu", "Ponneri", "Poonamallee", "R.K. Pet", "Tiruthani", "Uthukottai"],
+    "Thiruvannamalai": ["Thiruvannamalai", "Arni", "Chengam", "Chetpet", "Cheyyar", "Jamunamarathur", "Kalasapakkam", "Kilpennathur", "Polur", "Thandramet", "Vandavasi", "Vembakkam"],
+    "Thiruvarur": ["Thiruvarur", "Kodavasal", "Koothanallur", "Mannargudi", "Nannilam", "Needamangalam", "Thiruthuraipoondi", "Valangaiman"],
+    "Thoothukudi": ["Thoothukudi", "Eral", "Ettayapuram", "Kayathar", "Kovilpatti", "Ottapidaram", "Sattankulam", "Srivaikundam", "Tiruchendur", "Vilathikulam"],
+    "Tiruchirappalli": ["Lalgudi", "Manachanallur", "Manapparai", "Marungapuri", "Musiri", "Srirangam", "Thottiam", "Thuraiyur", "Tiruchirapalli West", "Tiruchirappalli East", "Tiruverumbur"],
+    "Tirunelveli": ["Tirunelveli", "Ambasamudram", "Cheranmahadevi", "Manur", "Nanguneri", "Palayamkottai", "Radhapuram", "Thisayanvilai"],
+    "Vellore": ["Vellore", "Aanikattu", "Gudiyatham", "K V Kuppam", "Katpadi", "Pernambut"],
+    "Villupuram": ["Villupuram", "Gingee", "Kandachipuram", "Marakanam", "Melmalaiyanur", "Thiruvennainallur", "Tindivanam", "Vanur", "Vikravandi"],
+    "Virudhunagar": ["Virudhunagar", "Aruppukottai", "Kariyapatti", "Rajapalayam", "Sathur", "Sivakasi", "Srivilliputhur", "Tiruchuli", "Vembakottai", "Watrap"],
+    "Ariyalur": ["Ariyalur", "Andimadam", "Sendurai", "Udaiyarpalayam"],
+    "Krishnagiri": ["Krishnagiri", "Anjetty", "Bargur", "Hosur", "Pochampalli", "Sulagiri", "Thenkanikottai", "Uthangarai"],
+    "Tiruppur": ["Avinashi", "Dharapuram", "Kangeyam", "Madathukkulam", "Oothukuli", "Palladam", "Tiruppur North", "Tiruppur South", "Udumalaipettai"],
+    "Chengalpattu": ["Chengalpattu", "Cheyyur", "Maduranthakam", "Pallavaram", "Tambaram", "Thirukalukundram", "Tiruporur", "Vandalur"],
+    "Kallakurichi": ["Kallakurichi", "Chinnaselam", "Kalvarayan Hills", "Sankarapuram", "Tirukoilur", "Ulundurpet"],
+    "Ranipet": ["Arakkonam", "Arcot", "Kalavai", "Nemili", "Sholingur", "Walajah"],
+    "Tenkasi": ["Tenkasi", "Alangulam", "Kadayanallur", "Sankarankovil", "Shenkottai", "Sivagiri", "Thiruvengadam", "Veerakeralampudur"],
+    "Tirupathur": ["Tirupathur", "Ambur", "Natrampalli", "Vaniyambadi"],
+    "Mayiladuthurai": ["Mayiladuthurai", "Kuthalam", "Sirkali", "Tharangambadi"]
+  };
+
+  const districtCenters = {
+    "Chennai": { lat: 13.0827, lng: 80.2707 },
+    "Coimbatore": { lat: 11.0168, lng: 76.9558 },
+    "Cuddalore": { lat: 11.7463, lng: 79.7684 },
+    "Dharmapuri": { lat: 12.1277, lng: 78.1579 },
+    "Dindigul": { lat: 10.3625, lng: 77.9695 },
+    "Erode": { lat: 11.3410, lng: 77.7172 },
+    "Kancheepuram": { lat: 12.8342, lng: 79.7036 },
+    "Kanniyakumari": { lat: 8.0883, lng: 77.5385 },
+    "Karur": { lat: 10.9601, lng: 78.0766 },
+    "Madurai": { lat: 9.9252, lng: 78.1198 },
+    "Nagapattinam": { lat: 10.7672, lng: 79.8449 },
+    "Namakkal": { lat: 11.2194, lng: 78.1677 },
+    "The Nilgiris": { lat: 11.4916, lng: 76.7337 },
+    "Perambalur": { lat: 11.2333, lng: 78.8833 },
+    "Pudukottai": { lat: 10.3813, lng: 78.8214 },
+    "Ramanathapuram": { lat: 9.3636, lng: 78.8398 },
+    "Salem": { lat: 11.6643, lng: 78.1460 },
+    "Sivagangai": { lat: 9.8430, lng: 78.4806 },
+    "Thanjavur": { lat: 10.7870, lng: 79.1381 },
+    "Theni": { lat: 10.0104, lng: 77.4768 },
+    "Thiruvallur": { lat: 13.1433, lng: 79.9087 },
+    "Thiruvannamalai": { lat: 12.2253, lng: 79.0747 },
+    "Thiruvarur": { lat: 10.7727, lng: 79.6370 },
+    "Thoothukudi": { lat: 8.8053, lng: 78.1453 },
+    "Tiruchirappalli": { lat: 10.7905, lng: 78.7047 },
+    "Tirunelveli": { lat: 8.7139, lng: 77.7567 },
+    "Vellore": { lat: 12.9165, lng: 79.1325 },
+    "Villupuram": { lat: 11.9398, lng: 79.4925 },
+    "Virudhunagar": { lat: 9.5872, lng: 77.9563 },
+    "Ariyalur": { lat: 11.1385, lng: 79.0775 },
+    "Krishnagiri": { lat: 12.5266, lng: 78.2147 },
+    "Tiruppur": { lat: 11.1085, lng: 77.3411 },
+    "Chengalpattu": { lat: 12.6939, lng: 79.9777 },
+    "Kallakurichi": { lat: 11.7385, lng: 78.9636 },
+    "Ranipet": { lat: 12.9244, lng: 79.3325 },
+    "Tenkasi": { lat: 8.9590, lng: 77.3153 },
+    "Tirupathur": { lat: 12.4940, lng: 78.5683 },
+    "Mayiladuthurai": { lat: 11.1032, lng: 79.6555 }
+  };
+
+  const bloodGroups = ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"];
+
+  // generate donors (keeping existing generation logic)
+  let donors = [];
+
+  function generateDonors() {
+    const newDonors = [];
+    let id = 1;
+    const firstNames = ["Arun","Karthik","Rajesh","Suresh","Dinesh","Vignesh","Selvi","Lakshmi","Meena","Priya","Divya","Kavitha","Mani","Murugan","Saravanan","Kumar","Anitha","Deepa","Gokul","Harish","Jothi","Kalai","Madhan","Naveen","Praveen","Ravi","Senthil","Thangam","Usha","Vasanthi","Yazhini","Abirami","Balamurugan","Chandran","Eswari","Ganesh","Hema","Indira","Jegan","Kannan","Logesh","Mathivanan","Nandhini","Oviya","Pandian","Ramya","Shankar","Tamizh","Vetri","Yuvan"];
+    const lastNames = ["K","S","M","R","T","A","B","C","D","G","H","J","L","N","P","Kumar","Raj","Mani","Selvan","Amma","Anand","Bose","Chakravarthy","Das","Easwaran","Gandhi","Iyengar","Jeyaraj","Krishnan","Lakshmanan","Murugesan","Nadar","Pandiyan","Raman","Sundar","Thangaraj","Vijay"];
+    
+    tnDistricts.forEach(district => {
+      const taluks = talukByDistrict[district] || [district];
+      const donorsPerTaluk = Math.max(2, Math.ceil(30 / taluks.length));
+      taluks.forEach(taluk => {
+        for (let i = 0; i < donorsPerTaluk; i++) {
+          const age = Math.floor(Math.random() * (60 - 18 + 1)) + 18;
+          const weight = Math.floor(Math.random() * (100 - 50 + 1)) + 50;
+          const illness = Math.random() < 0.9 ? 'no' : 'yes';
+          const lastDonation = new Date();
+          lastDonation.setDate(lastDonation.getDate() - Math.floor(Math.random() * 180) - 30);
+          const lastDonationStr = lastDonation.toISOString().split('T')[0];
+          const bloodGroup = bloodGroups[Math.floor(Math.random() * bloodGroups.length)];
+          const active = Math.random() < 0.95;
+          const firstName = firstNames[Math.floor(Math.random() * firstNames.length)];
+          const lastName = lastNames[Math.floor(Math.random() * lastNames.length)];
+          const name = firstName + " " + lastName;
+          const contact = "9" + Math.floor(100000000 + Math.random() * 900000000).toString().slice(0,9);
+
+          const center = districtCenters[district] || { lat: 11.0, lng: 78.0 };
+          let hash = 0;
+          for (let j = 0; j < taluk.length; j++) {
+            hash = ((hash << 5) - hash) + taluk.charCodeAt(j);
+            hash |= 0;
+          }
+          const offsetLat = (hash % 100) / 1000.0;
+          const offsetLng = ((hash >> 8) % 100) / 1000.0;
+          const lat = center.lat + offsetLat;
+          const lng = center.lng + offsetLng;
+
+          newDonors.push({
+            id: id++, name, contact, age, weight, illness,
+            lastDonation: lastDonationStr, bloodGroup, district, taluk,
+            area: taluk, lat, lng, active
+          });
+        }
+      });
+    });
+    return newDonors;
+  }
+
+  donors = generateDonors();
+
+  let requests = [
+    { patient:'Hope Hospital', blood:'A+', urgency:'Urgent', district:'Chennai', status:'completed' },
+    { patient:'Care Center', blood:'O+', urgency:'Normal', district:'Coimbatore', status:'pending' }
+  ];
+
+  function initializeDistricts() {
+    ['district', 'recDistrict'].forEach(id => {
+      const select = document.getElementById(id);
+      if (select) {
+        select.innerHTML = '<option value="">-- Select District --</option>';
+        tnDistricts.forEach(d => {
+          select.innerHTML += `<option value="${d}">${d}</option>`;
+        });
+      }
+    });
+  }
+
+  function populateTaluk(districtId, talukId, areaId) {
+    const district = document.getElementById(districtId).value;
+    const talukSelect = document.getElementById(talukId);
+    const areaSelect = document.getElementById(areaId);
+    
+    talukSelect.innerHTML = '<option value="">-- Select Taluk --</option>';
+    areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+    
+    if (district && talukByDistrict[district]) {
+      talukByDistrict[district].forEach(t => {
+        talukSelect.innerHTML += `<option value="${t}">${t}</option>`;
+      });
+    }
+  }
+
+  function populateArea(talukId, areaId) {
+    const taluk = document.getElementById(talukId).value;
+    const areaSelect = document.getElementById(areaId);
+    areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+    if (taluk) {
+      areaSelect.innerHTML += `<option value="${taluk}">${taluk}</option>`;
+      areaSelect.innerHTML += `<option value="${taluk} North">${taluk} North</option>`;
+      areaSelect.innerHTML += `<option value="${taluk} South">${taluk} South</option>`;
+    }
+  }
+
+  function updateLatLng() {
+    const district = document.getElementById('district').value;
+    const taluk = document.getElementById('taluk').value;
+    if (district && taluk) {
+      const center = districtCenters[district] || { lat: 11.0, lng: 78.0 };
+      let hash = 0;
+      for (let j = 0; j < taluk.length; j++) {
+        hash = ((hash << 5) - hash) + taluk.charCodeAt(j);
+        hash |= 0;
+      }
+      const offsetLat = (hash % 100) / 1000.0;
+      const offsetLng = ((hash >> 8) % 100) / 1000.0;
+      const lat = center.lat + offsetLat;
+      const lng = center.lng + offsetLng;
+      document.getElementById('coordDisplay').value = lat.toFixed(4) + ', ' + lng.toFixed(4);
+    } else {
+      document.getElementById('coordDisplay').value = '';
+    }
+  }
+
+  function registerDonor() {
+    let name = document.getElementById('donorName').value.trim();
+    let contact = document.getElementById('contact').value.trim();
+    let age = parseInt(document.getElementById('age').value);
+    let weight = parseInt(document.getElementById('weight').value);
+    let illness = document.getElementById('illness').value;
+    let last = new Date(document.getElementById('lastDonation').value);
+    let today = new Date();
+    let diffDays = (today - last) / (1000*3600*24);
+    let eligible = (age>=18 && age<=60 && weight>=50 && illness==='no' && diffDays > 90);
+    let msg = document.getElementById('eligibilityMsg');
+    
+    if (!name || !contact) {
+      msg.innerHTML = '❌ Please enter name and contact number';
+      msg.style.color = 'red';
+      return;
+    }
+
+    if (eligible) {
+      let district = document.getElementById('district').value;
+      let taluk = document.getElementById('taluk').value;
+      let area = document.getElementById('area').value;
+      
+      if (!district || !taluk || !area) {
+        msg.innerHTML = '❌ Please select District, Taluk and Area';
+        msg.style.color = 'red';
+        return;
+      }
+      
+      let center = districtCenters[district] || { lat: 11.0, lng: 78.0 };
+      let hash = 0;
+      for (let j = 0; j < taluk.length; j++) {
+        hash = ((hash << 5) - hash) + taluk.charCodeAt(j);
+        hash |= 0;
+      }
+      const offsetLat = (hash % 100) / 1000.0;
+      const offsetLng = ((hash >> 8) % 100) / 1000.0;
+      const lat = center.lat + offsetLat;
+      const lng = center.lng + offsetLng;
+
+      let newDonor = {
+        id: donors.length+1, name, contact, age, weight, illness,
+        lastDonation: document.getElementById('lastDonation').value,
+        bloodGroup: document.getElementById('regBlood').value,
+        district, taluk, area, lat, lng, active: true
+      };
+      donors.push(newDonor);
+      msg.innerHTML = '✅ Eligible! Donor registered in ' + district + ' district.';
+      msg.style.color = 'green';
+    } else {
+      msg.innerHTML = '❌ Not eligible (age/weight/illness/last donation gap >90d)';
+      msg.style.color = 'red';
+    }
+  }
+
+  function getDistance(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    let dLat = (lat2-lat1)*Math.PI/180;
+    let dLng = (lng2-lng1)*Math.PI/180;
+    let a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+  }
+
+  function smartDonorSearch() {
+    let receiverDistrict = document.getElementById('recDistrict').value;
+    let receiverTaluk = document.getElementById('recTaluk').value;
+    let receiverArea = document.getElementById('recArea').value;
+    let needBlood = document.getElementById('needBlood').value;
+    let maxDist = parseFloat(document.getElementById('distanceRange').value);
+    
+    if (!receiverDistrict || !receiverTaluk || !receiverArea) {
+      document.getElementById('donorList').innerHTML = '<p>⚠️ Please select District, Taluk and Area</p>';
+      return;
+    }
+    
+    const center = districtCenters[receiverDistrict] || { lat: 11.0, lng: 78.0 };
+    let hash = 0;
+    for (let j = 0; j < receiverTaluk.length; j++) {
+      hash = ((hash << 5) - hash) + receiverTaluk.charCodeAt(j);
+      hash |= 0;
+    }
+    const offsetLat = (hash % 100) / 1000.0;
+    const offsetLng = ((hash >> 8) % 100) / 1000.0;
+    const recLat = center.lat + offsetLat;
+    const recLng = center.lng + offsetLng;
+    
+    let filtered = donors.filter(d => d.bloodGroup === needBlood && d.active === true);
+    let withDist = filtered.map(d => {
+      let dist = getDistance(d.lat, d.lng, recLat, recLng);
+      return { ...d, dist: dist.toFixed(1) };
+    }).filter(d => d.dist <= maxDist);
+    withDist.sort((a,b) => a.dist - b.dist);
+    let html = '';
+    if (withDist.length===0) html = '<p>😞 No matching donors nearby.</p>';
+    else withDist.forEach(d => html += `<div class="donor-item"><b>${d.name}</b> (${d.bloodGroup}) · 📞 ${d.contact}<br>📍 ${d.district} · ${d.taluk} · ${d.dist} km away</div>`);
+    document.getElementById('donorList').innerHTML = html;
+  }
+
+  function placeRequest() {
+    let patient = document.getElementById('patientName').value || 'Anonymous patient';
+    let blood = document.getElementById('reqBlood').value;
+    let urgency = document.getElementById('urgency').value;
+    let district = document.getElementById('reqDistrict').value;
+    requests.push({ patient, blood, urgency, district, status:'pending' });
+    
+    let matchDonors = donors.filter(d => d.district === district && d.bloodGroup === blood && d.active);
+    let notifyHtml = '';
+    if (matchDonors.length === 0) {
+      notifyHtml = '<p>⚠️ No matching donors in this district.</p>';
+    } else {
+      notifyHtml = `<p>✅ Notified ${matchDonors.length} donor(s):</p><ul style="list-style-type:none; padding-left:0;">`;
+      matchDonors.forEach(d => {
+        notifyHtml += `<li>📞 ${d.contact} (${d.name}, ${d.bloodGroup})</li>`;
+      });
+      notifyHtml += '</ul>';
+    }
+    notifyHtml += `<p><small>📢 Broadcast sent to all ${donors.length} registered donors.</small></p>`;
+    
+    document.getElementById('notifyDetails').innerHTML = notifyHtml;
+  }
+
+  window.onload = function() {
+    initializeDistricts();
+    const slider = document.getElementById('distanceRange');
+    if (slider) {
+      slider.addEventListener('input', function(e){
+        document.getElementById('distanceValue').innerText = e.target.value;
+      });
+    }
+  };
+</script>
+
+</body>
+</html>
